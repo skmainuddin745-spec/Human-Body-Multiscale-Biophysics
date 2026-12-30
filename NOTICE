@@ -1,0 +1,30 @@
+AUTHORSHIP, COPYRIGHT & CRYPTOGRAPHIC PRIVATE-CORE PROVENANCE SEAL
+Public Showcase : https://github.com/skmainuddin745-spec/Human-Body-Multiscale-Biophysics
+Hosted Web Demo : https://skmainuddin745-spec.github.io/Human-Body-Multiscale-Biophysics/
+Private Core    : Human-Body-Multiscale-Biophysics-Private (restricted access)
+Author          : SK Mainuddin (sk.mainuddin745@gmail.com)
+Copyright       : (c) 2026 SK Mainuddin. All Rights Reserved.
+Sealed UTC      : 2026-12-30T18:05:07Z
+Private Commit  : 7a44745640142ff5f39faca84bfa83916fd08b22
+Core Snapshot   : 365 tracked files | 123,918,032 bytes
+Root SHA-256    : f4472ae7794f22fc85ec9efcf130dea48caf123d192094996ab3878ec0950999
+
+================================================================================
+SUBSYSTEM CATEGORY DIGESTS (SHA-256 — ZERO SOURCE EXPOSURE)
+================================================================================
+.js          |   159 files | a1f9376e1da255345e87dae8671db7da1595d1a026cc0c6e011612156c6b41d9
+.cif         |    72 files | 745c32710f77c454565442176be319b36d66527a687584c5d3a2505e8d2772f7
+.md          |    39 files | af3f9bab963b241da975aad55f84863d5c67baff088717778926cbd7dda4584c
+.json        |    37 files | 01a9efb7a88c6a0173ec6212befc2537ab2552aef2d94075e7df43743886572c
+.py          |    31 files | 43130f4847ff7519509e82fad8db99d57b6a3b62227bd3712c8058613a9debd7
+.bin         |     9 files | 46cd32a3d4f772f6d6982089faa5cf0a27f2d4071073552f956cbd6876725050
+.before-rebuild2 |     7 files | 009069a30736248198303467436b0929c0cfbacdd73aa84ea84d57a41c9221b2
+.png         |     3 files | 81490fec19ca0d5519e614533db67bcf4b50f0778a29c6d8cc969d1b503ac2db
+.html        |     3 files | 6e570c24df51fe509a670354e1b1fe3093d2de90041c497380c131d0be5cbc03
+.bak         |     2 files | dc3b0c1ea0f919c421cc0fa8984c78f0b00810bd3a3e802d9218284a2b2da300
+(no-ext)     |     1 files | 163acac6057f8cc06dfff4cdb51308f3631ac0c0dd871ebfb579e1e45e2127e4
+.txt         |     1 files | f05ae12bb4e7f9d52b5fd21e78213c2375fb015c33e5f4da66b63b2784081220
+.before-fascicle-node |     1 files | 7a3a9bdea7971882efca626dcde0a5fa489ead73c11c2db0648874a05a369c6c
+
+Verification: SK Mainuddin retains the matching private repository snapshot and can
+cryptographically prove authorship and prior-art timestamp against the Root SHA-256 above.

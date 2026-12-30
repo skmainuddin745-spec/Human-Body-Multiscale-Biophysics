@@ -1,0 +1,51 @@
+Copyright (c) 2026 SK Mainuddin (https://github.com/skmainuddin745-spec)
+All rights reserved.
+
+================================================================================
+PROPRIETARY SHOWCASE & ANTI-AI / TDM RIGHTS RESERVATION LICENSE
+Repository: Human-Body-Multiscale-Biophysics (Public Showcase — Private Core Architecture)
+================================================================================
+
+1. OWNERSHIP & COPYRIGHT
+All original multiscale biophysics simulation engines, physiological ODE/PK-PD
+models, mesoscale coarse-graining and packing algorithms, WebGL2 analytical
+impostor shaders, anatomical scene builders, visual showcases, documentation,
+and hosted web builds (collectively, the "Work") are the exclusive intellectual
+property of SK Mainuddin.
+
+2. PUBLIC SHOWCASE & HOSTED WEB DEMO SCOPE
+This public repository contains visual showcases, verified scientific metrics,
+and cryptographic provenance seals ONLY. The hosted web edition is domain-locked
+for live interactive demonstration at https://skmainuddin745-spec.github.io/Human-Body-Multiscale-Biophysics/. Complete readable source code,
+data-packing pipelines, and test suites reside strictly in a private repository
+(Human-Body-Multiscale-Biophysics-Private).
+
+3. PROHIBITED USES (WITHOUT PRIOR WRITTEN PERMISSION)
+Without explicit prior written authorization from SK Mainuddin, you may NOT:
+  (a) Copy, mirror, reverse-engineer, decompile, redistribute, or create
+      derivative works from any portion of the Work or its hosted web bundle;
+  (b) Embed the hosted web simulator in third-party frames or host unauthorized
+      mirrors;
+  (c) Use any portion of the Work for commercial products or monetization;
+  (d) Remove or alter copyright notices or cryptographic provenance seals.
+
+4. EXPRESS AI / ML / CODING-AGENT & TEXT AND DATA MINING (TDM) OPT-OUT
+SK Mainuddin expressly reserves all rights with respect to Text and Data Mining
+(TDM) under Article 4(3) of Directive (EU) 2019/790 (EU DSM Directive) and all
+equivalent international copyright laws. Automated crawlers, scrapers, LLM
+training pipelines, RAG indexers, and AI coding agents are strictly prohibited
+from ingesting, indexing, training on, or synthesizing derivative code from
+this repository or its hosted web edition.
+
+5. THIRD-PARTY SCIENTIFIC DATA & LIBRARIES
+- Experimental macromolecular coordinates originate from the RCSB Protein Data
+  Bank (PDB IDs: 1KX5, 1BNA, 1J4N, 4EY7, 4ZWC, 4PYP, 2DN1, 2DN2, 7LGU, 7USW,
+  4WNV, 4I4H, 1CGD, 5KXI, 1K4C, 3KG2, 1EVE), freely redistributable with
+  primary citation attribution.
+- Three.js r0.160.0 (MIT License).
+- Teaching & research visualization tool only — not a certified medical device.
+
+6. PRIVATE SOURCE REVIEW & ACADEMIC COLLABORATION
+Verified Biophysics / Computational Chemistry faculty, PhD admissions
+committees, and employers may request private source review via:
+  SK Mainuddin — sk.mainuddin745@gmail.com
