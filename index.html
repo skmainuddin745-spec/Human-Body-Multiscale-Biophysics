@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<script>(function(){var h=(location.hostname||'').toLowerCase(),p=location.protocol,f=false;try{f=window.top!==window.self}catch(e){f=true}if(p!=='https:'||h!=='skmainuddin745-spec.github.io'||f){try{window.stop()}catch(e){}document.addEventListener('DOMContentLoaded',function(){document.body.innerHTML='<div style="margin:0;background:#0a0f15;color:#e6edf3;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px;text-align:center"><div style="max-width:520px;border:1px solid #30363d;border-radius:14px;padding:28px;background:#101822"><h2 style="margin:0 0 10px;color:#7fe3c5">Whole-Body Biophysics — Official Hosted Preview</h2><p style="margin:0 0 16px;color:#9aa7b2">Authorized only at <code>https://skmainuddin745-spec.github.io/Human-Body-Multiscale-Biophysics/</code>.</p><a href="https://skmainuddin745-spec.github.io/Human-Body-Multiscale-Biophysics/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#7fe3c5;color:#0a1218;font-weight:700;text-decoration:none">Open Official Preview</a></div></div>'});throw new Error('Domain locked');}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whole-Body Multiscale Biophysics — Interactive Preview</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0d13'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%2335d6c6' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23ffb642'/%3E%3C/svg%3E">
+<meta name="description" content="An interactive 3D human body built from 931 anatomical structures. Peel the fourteen systems apart, cut sagittal, coronal or axial cross-sections, search and isolate any structure, then zoom from the whole body down through tissue and cells to experimental protein and chemical structures. A physiological engine runs live: set age, sex, size, altitude and kidney status, give any of twenty licensed drugs and watch the circulation, gas exchange and glucose respond, interactions included. A dissectable atlas joined to a physiology simulator.">
+<style>
+:root{
+  --bg:#0a0d13; --panel:#11151d; --panel2:#161b25; --line:#242c3a;
+  --ink:#e9ecf2; --dim:#949db0; --faint:#5c6577;
+  --art:#ff4d5e; --ven:#4a8dff; --amber:#ffb642; --cyan:#35d6c6; --violet:#a98bff; --green:#5fd37a;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;
+  font:15px/1.5 "Inter","Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.08;margin:0}
+a{color:var(--cyan)}
+button,input,select{font:inherit;color:inherit}
+
+/* ---------- viewer shell ---------- */
+#app{position:relative;overflow:hidden;height:calc(100vh - 20px);min-height:560px;background:
+  radial-gradient(900px 700px at 50% 42%, #141b28 0%, #0a0d13 72%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#boot{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;padding:24px;z-index:9}
+#boot .bar{width:min(320px,70vw);height:3px;background:#1d2533;border-radius:2px;overflow:hidden}
+#boot .bar i{display:block;height:100%;width:0;background:var(--cyan);transition:width .2s}
+.topbar{position:absolute;top:0;left:0;right:0;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;
+  padding:10px max(12px,env(safe-area-inset-left,0px)) 10px 12px;z-index:5;pointer-events:none}
+.topbar>*{pointer-events:auto;max-width:100%}
+.brand{font-size:13px;letter-spacing:.02em;color:var(--dim);white-space:nowrap}
+.brand b{color:var(--ink);font-weight:600}
+.routes{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px;max-width:100%;min-width:0;flex:1 1 240px}
+.routes button{flex:none;background:#131824cc;border:1px solid var(--line);color:var(--dim);
+  border-radius:999px;padding:7px 12px;font-size:12.5px;cursor:pointer;min-height:34px;backdrop-filter:blur(6px)}
+.routes button:hover{color:var(--ink);border-color:#36425a}
+.routes button[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#06211e;font-weight:600}
+.panel{position:absolute;z-index:9;background:#0f131bdd;border:1px solid var(--line);border-radius:12px;
+  backdrop-filter:blur(10px);padding:12px}
+#left{top:98px;left:12px;width:286px;max-height:calc(100% - 190px);overflow:auto}
+/* The tool rail is pinned to the right edge and floats above this panel, so
+   at 12px the last ten pixels of every value sat underneath it: 'L/min'
+   read 'L/mi' and '240' read '24'. The panel now ends clear of the rail. */
+/* overflow-x hidden, or a single wide child (a table, a long value row)
+   makes the whole panel scroll sideways and the tab chips lay out against
+   that wider scroll width instead of wrapping inside the panel. */
+#right{top:98px;right:46px;width:290px;max-height:calc(100% - 190px);
+  overflow-y:auto;overflow-x:hidden}
+.panel h3{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--faint);margin:0 0 8px}
+.panel h3+h3{margin-top:14px}
+.row{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px;margin:7px 0;font-size:13px}
+.row label{color:var(--dim)}
+.row output{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+input[type=range]{grid-column:1/-1;width:100%;height:22px;margin:0;background:none;-webkit-appearance:none;appearance:none}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:#2a3346;border-radius:2px}
+input[type=range]::-moz-range-track{height:3px;background:#2a3346;border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+  background:var(--cyan);margin-top:-6px;border:none;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--cyan);border:none;cursor:pointer}
+input[type=range]:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.seg{display:flex;flex-wrap:wrap;gap:3px;background:#1a202c;border-radius:8px;padding:3px;grid-column:1/-1}
+.seg button{flex:1 1 auto;min-width:max-content;background:none;border:0;color:var(--dim);border-radius:6px;padding:7px 8px;font-size:12px;cursor:pointer;min-height:32px}
+.seg button[aria-pressed=true]{background:#283347;color:var(--ink);font-weight:600}
+select{width:100%;grid-column:1/-1;background:#1a202c;border:1px solid var(--line);border-radius:8px;padding:8px;min-height:38px}
+.vit{display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-size:13px;margin:4px 0;align-items:baseline}
+.vit span{color:var(--dim)}
+.vit b{font-variant-numeric:tabular-nums;font-weight:600}
+.vit .u{color:var(--faint);font-weight:400;font-size:11.5px}
+.trace{width:100%;height:46px;display:block;margin:6px 0 2px}
+.runbtn{width:100%;margin-top:10px;background:var(--cyan);border:0;color:#06211e;font-weight:600;
+  border-radius:8px;padding:9px;cursor:pointer;min-height:38px}
+.runbtn:hover{filter:brightness(1.08)}
+.atab{flex:1;background:none;border:0;color:var(--dim);border-radius:6px;padding:7px 4px;font-size:11.5px;cursor:pointer;min-height:32px}
+.atab[aria-pressed=true]{background:#283347;color:var(--ink);font-weight:600}
+.aphist{margin:4px 0 8px}
+.aptab{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}
+.aptab th{text-align:left;color:var(--faint);font-weight:500;font-size:10.5px;
+  text-transform:uppercase;letter-spacing:.06em;padding:3px 4px;border-bottom:1px solid var(--line)}
+.aptab td{padding:4px;border-bottom:1px solid #1a2130;font-variant-numeric:tabular-nums}
+.aptab td:last-child{text-align:right;font-weight:600}
+.aptab td.warn{color:var(--amber)}
+.muted{color:var(--faint)}
+.scalebar{position:absolute;left:8px;right:8px;bottom:10px;max-width:calc(100% - 16px);z-index:6;
+  /* the bar spans the full width, so without this it swallowed clicks on
+     whatever sat beneath its ends — the bottom of both side panels */
+  pointer-events:none;display:flex;align-items:center;gap:10px;
+  background:#0f131bdd;border:1px solid var(--line);border-radius:12px;padding:8px 12px;backdrop-filter:blur(10px);flex-wrap:wrap}
+.scalebar .now{font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--dim);white-space:nowrap}
+.scalebar .now b{color:var(--amber);font-weight:600}
+.fovhud{position:absolute;right:360px;top:104px;z-index:9;text-align:right;
+  pointer-events:none;text-shadow:0 1px 12px rgba(0,0,0,.92)}
+.fovhud .mode{font-size:9.5px;letter-spacing:.2em;color:var(--faint);min-height:12px}
+.fovhud .lab{font-size:10px;letter-spacing:.2em;color:var(--dim);margin-top:3px}
+.fovhud .val{font-size:26px;font-weight:300;color:#fff;font-variant-numeric:tabular-nums;line-height:1.2}
+.ruler{position:relative;flex:0 0 100%;height:19px;margin:4px 2px 0;cursor:pointer}
+#palette{position:fixed;inset:0;z-index:60;display:none;background:rgba(6,8,12,.72);
+  backdrop-filter:blur(3px);padding-top:9vh}
+#palette.on{display:block}
+#palette .pbox{width:min(680px,calc(100% - 28px));margin:0 auto;background:#121722;
+  border:1px solid #2b3446;border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.6);overflow:hidden}
+#palette input{width:100%;box-sizing:border-box;background:none;border:none;outline:none;
+  color:var(--ink);font:400 16px/1.5 inherit;padding:15px 18px;border-bottom:1px solid #222b3a}
+#palette .plist{max-height:min(52vh,430px);overflow:auto;scrollbar-width:thin}
+#palette .pitem{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:baseline;
+  width:100%;text-align:left;background:none;border:none;color:var(--ink);
+  padding:8px 18px;font:400 13.5px/1.45 inherit;cursor:pointer}
+#palette .pitem:hover,#palette .pitem.on{background:#1b2634}
+#palette .pk{font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:#0d1117;
+  background:#5b6880;border-radius:4px;padding:2px 0;text-align:center}
+#palette .pk-scene{background:#7fd4ff}#palette .pk-route{background:#8fe0c0}
+#palette .pk-view{background:#ffc97a}#palette .pk-tool{background:#c7a8ff}
+#palette .pk-panel{background:#ff9aa4}
+#palette .ps{color:var(--faint);font-size:11.5px;white-space:nowrap}
+#palette .phint{padding:8px 18px;border-top:1px solid #222b3a;color:var(--faint);font-size:11px}
+#palette .phint b{color:var(--dim);font-weight:600}
+#palette .pempty{padding:20px 18px;color:var(--faint);font-size:13px}
+.ruler .track{position:absolute;left:0;right:0;top:4px;height:3px;background:#1d2534;border-radius:2px}
+.ruler .fill{position:absolute;left:0;top:4px;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,#2f5f8f,#7fd4ff)}
+.ruler i{position:absolute;top:0;width:1px;height:8px;background:#39425a}
+.ruler i.on{background:#9fe0ff}
+.ruler span{position:absolute;top:10px;transform:translateX(-50%);font-size:8px;
+  color:var(--faint);white-space:nowrap;letter-spacing:.03em}
+@media (max-width:900px){.fovhud{right:12px;top:92px}.fovhud .val{font-size:19px}.ruler span{font-size:7px}}
+#zoom{flex:1 1 220px;min-width:160px}
+.stops{display:flex;gap:3px;flex:1 1 100%;min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.stops button{flex:none;background:#161c28;border:1px solid var(--line);color:var(--dim);border-radius:7px;
+  padding:5px 9px;font-size:11.5px;cursor:pointer;min-height:30px;white-space:nowrap}
+.stops button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#2a1a00;font-weight:600}
+#caption{position:absolute;left:50%;transform:translateX(-50%);bottom:96px;z-index:5;max-width:min(680px,calc(100% - 24px));
+  text-align:center;font-size:13.5px;color:var(--dim);background:#0a0d13bb;border-radius:10px;padding:8px 14px;
+  backdrop-filter:blur(4px);pointer-events:none}
+#caption b{color:var(--ink)}
+#caption svg{max-width:100%;height:auto}
+#pick{position:absolute;z-index:7;pointer-events:none;background:#0f131bee;border:1px solid var(--line);
+  border-radius:8px;padding:6px 9px;font-size:12.5px;display:none;max-width:240px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+/* flex:none, because the global *{min-width:0} lets a flex item shrink below
+   its own text: with six tabs in a 290px panel they squeezed and clipped
+   instead of wrapping onto a second line. */
+.chips button{flex:none;background:#161d29;border:1px solid var(--line);color:var(--dim);border-radius:7px;
+  padding:5px 9px;font-size:11.5px;cursor:pointer;min-height:28px;line-height:1}
+.chips button:hover{color:var(--ink);border-color:#3a465c}
+.chips button[aria-pressed=true]{background:#1d3a44;border-color:var(--cyan);color:var(--cyan);font-weight:600}
+.layers{margin:0 0 4px}
+.lay{display:grid;grid-template-columns:auto minmax(0,1fr) 78px;gap:0 8px;align-items:center;margin:1px 0}
+.eye{background:none;border:0;padding:3px;cursor:pointer;display:flex;min-height:22px;align-items:center}
+.eye i{width:13px;height:13px;border-radius:3px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.22) inset}
+.lname{font-size:12.5px;color:var(--ink)}
+input[type=range].lop{grid-column:3;grid-row:1;height:18px;margin:0;width:78px}
+#anatQ{width:100%;background:#1a202c;border:1px solid var(--line);border-radius:8px;
+  padding:8px 10px;color:var(--ink);font:inherit;font-size:12.5px;min-height:36px}
+#anatQ:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.hits{max-height:190px;overflow-y:auto;margin-top:6px;border:1px solid var(--line);border-radius:8px}
+.hits button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;
+  border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:6px 9px;font-size:12px;cursor:pointer}
+.hits button:last-child{border-bottom:0}
+.hits button:hover{background:#1b2230}
+.hits span{color:var(--faint);font-size:11px;white-space:nowrap}
+.animrow{position:absolute;left:50%;transform:translateX(-50%);top:106px;z-index:7;
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:center;
+  max-width:min(620px,calc(100% - 24px));pointer-events:auto}
+.animrow button{background:#1d3a44;border:1px solid var(--cyan);color:var(--cyan);border-radius:7px;
+  padding:5px 11px;font-size:11.5px;cursor:pointer;min-height:28px;font-weight:600;white-space:nowrap}
+.animrow button[aria-pressed=true]{background:#3a2420;border-color:var(--amber);color:var(--amber)}
+.animrow .mini{margin:0;text-align:left}
+.selname{font-size:13.5px;color:var(--ink);font-weight:600;line-height:1.25}
+.drug{border:1px solid var(--line);border-radius:9px;margin:6px 0;overflow:hidden;background:#141a24}
+.drug.on{border-color:#3a4a62;background:#171f2b}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:none;
+  border:0;color:var(--ink);padding:8px 10px;font-size:13px;cursor:pointer;text-align:left;min-height:38px}
+.dhead i{font-style:normal;color:var(--cyan);font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dbody{padding:0 10px 10px}
+.dstat{margin-top:6px}
+.chips button.go{background:#1d3a44;border-color:var(--cyan);color:var(--cyan)}
+.warn{background:rgba(255,182,66,.12);border:1px solid rgba(255,182,66,.45);border-radius:8px;
+  padding:7px 9px;margin:8px 0 0;font-size:11.5px;color:var(--dim);line-height:1.45}
+.warn b{color:var(--amber);text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
+#drugQ{width:100%;background:#1a202c;border:1px solid var(--line);border-radius:8px;
+  padding:8px 10px;color:var(--ink);font:inherit;font-size:12.5px;min-height:36px;margin-bottom:6px}
+#rtabs{position:sticky;top:0;z-index:3;background:var(--panel);padding-bottom:2px;margin:-2px 0 8px}
+/* flex:1 alone is flex:1 1 0%, so every tab shrank to an equal share and
+   clipped its own label once there were more than four of them. Growing
+   from the content width instead lets them fill a row and wrap. */
+#rtabs button{flex:1 1 auto;min-width:max-content}
+.mini{font-size:11.5px;color:var(--faint);line-height:1.45;margin:8px 0 0}
+.chip{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;background:#1d2634;color:var(--dim);margin:2px 3px 0 0}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tourbar{position:absolute;left:50%;transform:translateX(-50%);top:106px;z-index:8;display:flex;align-items:center;
+  gap:8px;max-width:min(720px,calc(100% - 32px));background:rgba(13,18,26,.93);border:1px solid var(--line);
+  border-radius:999px;padding:5px 7px;backdrop-filter:blur(6px)}
+.tourbar .tsay{font-size:12.5px;color:var(--ink);line-height:1.35;flex:1 1 auto}
+.tourbar .tnum{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+.tourbar button{background:#1a202c;border:1px solid var(--line);color:var(--dim);border-radius:999px;
+  min-width:26px;height:26px;padding:0 7px;font-size:13px;cursor:pointer;flex:0 0 auto}
+.tourbar button:hover{color:#fff;border-color:#3f6fc4}
+button.tourbtn{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:5px;
+  background:#1a202c;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 10px;
+  font-size:12.5px;cursor:pointer;text-align:left}
+button.tourbtn span{color:var(--faint);font-size:11px}
+button.tourbtn:hover,button.tourbtn.on{border-color:#3f6fc4;background:#1d2634}
+button.whybtn{background:#1a202c;border:1px solid var(--line);color:var(--dim);border-radius:999px;
+  padding:3px 9px;font-size:11.5px;cursor:pointer;margin:2px 3px 0 0}
+button.whybtn.on{background:#2d4a6b;color:#fff;border-color:#3f6fc4}
+.whybox{margin-top:9px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#141a24}
+.whyhead{font-size:12.5px;color:var(--ink);margin-bottom:6px}
+ol.whylist{margin:0;padding-left:17px;font-size:11.5px;color:var(--dim)}
+ol.whylist li{margin:4px 0;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+ol.whylist li span{flex:1 1 auto}
+ol.whylist li b{color:var(--ink);font-variant-numeric:tabular-nums}
+button.whygo{background:none;border:1px solid var(--line);color:var(--faint);border-radius:999px;
+  padding:1px 7px;font-size:10.5px;cursor:pointer}
+button.whygo:hover{color:#fff;border-color:#3f6fc4}
+.scalebar > *{pointer-events:auto}
+#sesNote{width:100%;background:#141a24;border:1px solid var(--line);color:var(--ink);border-radius:8px;
+  padding:6px 9px;font-size:12px;margin-top:6px;font-family:inherit}
+#sesNote::placeholder{color:var(--faint)}
+.rail{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:10;display:flex;
+  flex-direction:column;gap:3px;background:rgba(13,18,26,.9);border:1px solid var(--line);
+  border-radius:10px;padding:4px;backdrop-filter:blur(6px)}
+.rail button{width:28px;height:28px;background:none;border:none;color:var(--faint);border-radius:7px;
+  font-size:14px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rail button:hover{background:#1d2634;color:#fff}
+.rail button[aria-pressed="true"]{background:#2d4a6b;color:#fff}
+@media (max-width:900px){.rail{right:4px;top:auto;bottom:96px;transform:none;flex-direction:row}}
+.molrow{position:absolute;left:50%;transform:translateX(-50%);bottom:112px;z-index:8;display:flex;
+  align-items:center;gap:5px;flex-wrap:wrap;justify-content:center;
+  max-width:min(760px,calc(100% - 40px));background:rgba(13,18,26,.92);border:1px solid var(--line);
+  border-radius:999px;padding:4px 8px;backdrop-filter:blur(6px)}
+.molrow .mlabel{font-size:11px;color:var(--faint);letter-spacing:.04em;padding-right:2px}
+.molrow button{background:#1a202c;border:1px solid var(--line);color:var(--dim);border-radius:999px;
+  padding:3px 9px;font-size:11.5px;cursor:pointer;white-space:nowrap}
+.molrow button:hover{color:#fff;border-color:#3f6fc4}
+.molrow button[aria-pressed="true"]{background:#2d4a6b;color:#fff;border-color:#3f6fc4}
+.molrow .mmeas{font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+.molrow .mmeas.on{color:#7fd4a0;font-weight:600}
+@media (max-width:900px){.molrow{bottom:auto;top:146px}}
+.depthrow{display:flex;align-items:center;gap:8px;margin:6px 0 2px}
+.depthrow span{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;flex:0 0 auto}
+.depthrow input[type=range]{flex:1 1 auto;margin:0}
+.depthrow b{font-size:11px;color:var(--dim);min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.snaprow{display:flex;gap:4px;align-items:center;margin-top:4px;font-size:12px}
+.snaprow .snapname{flex:1 1 auto;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.snaprow button{background:#1a202c;border:1px solid var(--line);color:var(--dim);border-radius:6px;
+  padding:2px 7px;font-size:11px;cursor:pointer}
+.snaprow button.on{background:#2d4a6b;color:#fff;border-color:#3f6fc4}
+table.cmp{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}
+table.cmp th{text-align:left;color:var(--faint);font-weight:500;padding:3px 4px;border-bottom:1px solid var(--line)}
+table.cmp td{padding:3px 4px;border-bottom:1px solid #1a202c;color:var(--dim)}
+table.cmp td:nth-child(2),table.cmp td:nth-child(3),table.cmp td:nth-child(4){text-align:right;font-variant-numeric:tabular-nums}
+table.cmp tr.mv td:nth-child(4){color:#7fd4a0}
+table.cmp tr.nm td{color:var(--faint)}
+.btnrow button{flex:1 1 auto;background:#1a202c;border:1px solid var(--line);color:var(--ink);border-radius:8px;
+  padding:8px 10px;font-size:12.5px;cursor:pointer;min-height:36px}
+.btnrow button:hover{border-color:#3a475f}
+.btnrow button.go{background:var(--cyan);border-color:var(--cyan);color:#06211e;font-weight:600}
+@media(max-width:900px){
+  /* the viewer stops being a single overlaid screen and becomes a column:
+     title, routes, the body, its caption, the scale rail, then the panels */
+  #app{height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column}
+  #gl{position:relative;inset:auto;width:100%;height:min(58vh,520px);min-height:300px;order:2}
+  .topbar{position:relative;top:auto;left:auto;right:auto;order:1;padding:10px 12px 6px}
+  #caption{position:relative;left:auto;right:auto;bottom:auto;transform:none;order:3;
+    max-width:100%;margin:6px 12px 0;font-size:12.5px;background:none;backdrop-filter:none}
+  .animrow{position:relative;left:auto;bottom:auto;transform:none;order:4;margin:8px 12px 0;max-width:none}
+  .scalebar{position:relative;left:auto;right:auto;bottom:auto;order:5;margin:8px 12px 0;max-width:none}
+  .panelwrap{order:6;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px;padding:12px}
+  #left,#right{position:static;width:auto;max-height:none;margin:0;backdrop-filter:none}
+  #pick{display:none!important}
+  /* the route and stop strips scroll sideways instead of forcing the page wide */
+  .topbar{flex-wrap:wrap;gap:6px;overflow:hidden}
+  .routes,.stops{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-width:100%;
+    min-width:0;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding-bottom:3px}
+  .routes>*,.stops>*{flex:0 0 auto}
+  .title{flex:0 0 auto}
+}
+@media(min-width:901px){.panelwrap{display:contents}}
+
+/* ---------- document ---------- */
+.band{padding-block:clamp(26px,4vw,56px);
+  padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.doc{max-width:74ch}
+.doc p{margin:0 0 14px}
+.doc h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 6px;letter-spacing:-.01em}
+.doc h3{font-size:18px;margin:26px 0 8px;color:var(--amber)}
+.doc h4{font-size:15px;margin:18px 0 6px;color:var(--ink)}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:var(--faint);margin:0 0 10px}
+.scroll{overflow-x:auto}
+.scroll a{flex:none}
+code{overflow-wrap:anywhere;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#161c28;padding:1px 5px;border-radius:4px}
+pre{overflow-x:auto;background:#0f131b;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12.5px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--faint);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.navrow{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:22px}
+.navrow a{flex:none;font-size:12.5px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+  border-radius:999px;padding:6px 12px}
+.navrow a:hover{color:var(--ink);border-color:#3a475f}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px}
+.fig{background:#0f131b;border:1px solid var(--line);border-radius:12px;padding:14px}
+.fig h4{margin:0 0 6px;font-size:13.5px}
+.fig p{font-size:12.5px;color:var(--dim);margin:0}
+.big{font-size:clamp(28px,4vw,42px);font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.src{font-size:12.5px;color:var(--dim)}
+html{scroll-padding-top:16px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){
+  table{font-size:12.5px}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}
+  .stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--faint);font-size:11.5px}
+  .stack td:empty{display:none}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<div id="app">
+  <canvas id="gl"></canvas>
+  <div id="boot"><div style="color:var(--dim);font-size:13px">Loading anatomy, structures and chemistry</div>
+    <div class="bar"><i id="bootbar"></i></div>
+    <div id="bootmsg" style="color:var(--faint);font-size:12px">&nbsp;</div></div>
+
+  <div class="topbar">
+    <div class="brand"><b>Whole-body simulator</b> <span style="margin-left:6px;padding:2px 7px;border-radius:99px;border:1px solid rgba(127,227,197,.45);background:rgba(127,227,197,.12);color:#7fe3c5;font-size:10px;font-weight:700;letter-spacing:.03em">PREVIEW · 3/11 Pathways · 3/18 PDBs</span></div>
+    <div class="routes" id="routes" role="group" aria-label="Dive route"></div>
+  </div>
+
+  <div class="panelwrap">
+    <section class="panel" id="left" aria-label="Subject"></section>
+    <section class="panel" id="right" aria-label="Live state, drugs and exposure">
+      <div class="chips" id="rtabs" role="group" aria-label="Panel">
+        <button type="button" data-t="vitals" aria-pressed="true">Live</button>
+        <button type="button" data-t="drugs" aria-pressed="false">Drugs</button>
+        <button type="button" data-t="expo" aria-pressed="false">Poisons</button>
+        <button type="button" data-t="apply" aria-pressed="false">Apply 🔒</button>
+        <button type="button" data-t="render" aria-pressed="false">Render</button>
+        <button type="button" data-t="tours" aria-pressed="false">Learn 🔒</button>
+        <button type="button" data-t="session" aria-pressed="false">Session 🔒</button>
+      </div>
+      <div id="vitals"></div><div id="drugs" style="display:none"></div><div id="expo" style="display:none"></div>
+      <div id="apply" style="display:none"></div>
+      <div id="render" style="display:none"></div>
+      <div id="tours" style="display:none"></div>
+      <div id="session" style="display:none"></div>
+    </section>
+  </div>
+
+  <div id="caption"></div>
+    <div id="animrow" class="animrow"></div>
+    <div id="rail" class="rail" role="toolbar" aria-label="View tools">
+      <button type="button" data-t="find" title="Go to anything  (/ or Ctrl-K)">⌕</button>
+      <button type="button" data-t="home" title="Reset the view">⌂</button>
+      <button type="button" data-t="fit" title="Fit this stage">⊕</button>
+      <button type="button" data-t="sect" title="Cross-section">◫</button>
+      <button type="button" data-t="label" title="Labels">A</button>
+      <button type="button" data-t="qual" title="Graphics quality">◐</button>
+      <button type="button" data-t="shot" title="Save the view as PNG">⬓</button>
+      <button type="button" data-t="pan" title="Hide the side panels">▦</button>
+    </div>
+    <div id="tourbar" class="tourbar" style="display:none"></div>
+    <div id="molrow" class="molrow" style="display:none"></div>
+  <div id="pick"></div>
+
+  <div id="fovhud" class="fovhud" aria-hidden="true">
+    <div class="mode" id="fovmode"></div>
+    <div class="lab">FIELD OF VIEW</div>
+    <div class="val" id="fovbig">1.80 m</div>
+  </div>
+
+  <div class="scalebar">
+    <div class="now">field of view <b id="fov">1.8 m</b></div>
+    <input type="range" id="zoom" min="0" max="1000" value="0" aria-label="Zoom from whole body to atomic scale">
+    <div class="stops" id="stops" role="group" aria-label="Scale stops"></div>
+    <div class="ruler" id="ruler" aria-hidden="true"></div>
+  </div>
+</div>
+
+<!-- the library is beside this file, so the source opens without a network too -->
+<script src="three.min.js"></script>
+<script src="datafiles.js"></script>
+<script src="bodydata.js"></script>
+<script src="atomdata.js"></script>
+<script src="s.min.js"></script>
+</body>
+</html>
