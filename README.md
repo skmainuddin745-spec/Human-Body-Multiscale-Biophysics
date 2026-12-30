@@ -4,7 +4,7 @@
 
 ### *Zoom Continuously Across 10 Orders of Magnitude (`1.75 m → 2.35 Å`): From 931 Dissectable Human Anatomical Structures Down Through Living Tissues, True-Density Crowded Cells, and `89,567` Experimental PDB Heavy Atoms — Coupled Live to Whole-Body Physiology, Pharmacology & Toxicology.*
 
-[![Launch Restricted Web Preview](https://img.shields.io/badge/%E2%96%B6%EF%B8%8F%20Launch%20Restricted%20Preview-3%2F11%20Pathways%20%C2%B7%203%2F18%20PDBs-00C853?style=for-the-badge&logo=googlechrome&logoColor=white)](https://skmainuddin745-spec.github.io/Human-Body-Multiscale-Biophysics/)
+[![Launch Interactive Web Preview](https://img.shields.io/badge/%E2%96%B6%EF%B8%8F%20Launch%20Interactive%20Preview-3%2F11%20Pathways%20%C2%B7%203%2F18%20PDBs-00C853?style=for-the-badge&logo=googlechrome&logoColor=white)](https://skmainuddin745-spec.github.io/Human-Body-Multiscale-Biophysics/)
 [![Scale Span](https://img.shields.io/badge/Scale%20Ladder-1.75%20m%20%E2%86%92%202.35%20%C3%85%20(10%20Orders)-00ACC1?style=for-the-badge)](#10-orders-of-magnitude-visual-walkthrough)
 [![Scenes](https://img.shields.io/badge/Verified%203D%20Scenes-58%2F58%20Self--Checked-2E7D32?style=for-the-badge)](#verification--scientific-audit)
 [![PDB Atoms](https://img.shields.io/badge/Experimental%20PDBs-18%20Structures%20%7C%2089%2C567%20Atoms-7B1FA2?style=for-the-badge)](#experimental-rcsb-pdb-structural-backbone-89567-heavy-atoms)
@@ -20,7 +20,7 @@
 
 ---
 
-> 🔒 **Public Showcase & Private Core Architecture:** Explore the **restricted interactive preview** live at **[https://skmainuddin745-spec.github.io/Human-Body-Multiscale-Biophysics/](https://skmainuddin745-spec.github.io/Human-Body-Multiscale-Biophysics/)** (domain-locked, minified WebGL2 preview enabling 3/11 pathways & 3/18 PDB structures). To protect original intellectual property against unauthorized copying and automated AI scraping, the remaining 8 organ-to-atom pathways, 14 experimental PDB coordinate banks, 18 drugs, 12 toxicological agents, 47 pharmacogenomic genes, 23 national clinical cohorts, Virtual Trials engine, and complete readable source code (`12,429` lines across `27` modules, Python mmCIF packing pipelines, and test harnesses) are physically omitted from the public build and maintained exclusively in `Human-Body-Multiscale-Biophysics-Private` with its cryptographic Root SHA-256 provenance sealed in [`NOTICE`](NOTICE). Verified **Biophysics / Computational Chemistry faculty, PhD admissions committees, and employers** may request private code review via [`ACCESS_REQUEST.md`](ACCESS_REQUEST.md) or `sk.mainuddin745@gmail.com`.
+> 🔒 **Public Showcase & Private Core Architecture:** Explore the **interactive web preview** live at **[https://skmainuddin745-spec.github.io/Human-Body-Multiscale-Biophysics/](https://skmainuddin745-spec.github.io/Human-Body-Multiscale-Biophysics/)** (domain-locked, minified WebGL2 preview enabling 3/11 pathways & 3/18 PDB structures). To protect original intellectual property against unauthorized copying and automated AI scraping, the remaining 8 organ-to-atom pathways, 14 experimental PDB coordinate banks, 18 drugs, 12 toxicological agents, 47 pharmacogenomic genes, 23 national clinical cohorts, Virtual Trials engine, and complete readable source code (`12,429` lines across `27` modules, Python mmCIF packing pipelines, and test harnesses) are physically omitted from the public build and maintained exclusively in `Human-Body-Multiscale-Biophysics-Private` with its cryptographic Root SHA-256 provenance sealed in [`NOTICE`](NOTICE). Verified **Biophysics / Computational Chemistry faculty, PhD admissions committees, and employers** may request private code review via [`ACCESS_REQUEST.md`](ACCESS_REQUEST.md) or `sk.mainuddin745@gmail.com`.
 
 ---
 
@@ -40,9 +40,9 @@ Most anatomical viewers stop at glossy organ meshes, and most molecular viewers 
 
 ---
 
-## ▶️ Launch Restricted Interactive Web Preview (3/11 Pathways · 3/18 PDBs)
+## ▶️ Launch Interactive Web Preview (3/11 Pathways · 3/18 PDBs)
 
-**[🚀 Open Restricted Multiscale Biophysics Preview →](https://skmainuddin745-spec.github.io/Human-Body-Multiscale-Biophysics/)**
+**[🚀 Open Multiscale Biophysics Web Preview →](https://skmainuddin745-spec.github.io/Human-Body-Multiscale-Biophysics/)**
 
 - **Requires only a WebGL2 browser** (Chrome, Edge, Firefox, or Safari — ~5.5 MB preview bundle, runs 100% client-side with zero telemetry).
 - **Enabled in Preview:**
